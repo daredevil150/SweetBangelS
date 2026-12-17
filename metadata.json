@@ -1,0 +1,6 @@
+{
+  "name": "sweetBangels",
+  "description": "Browse-based intentional dating app featuring 3D selfie liveness verification, neighborhood discovery, direct chat introductions, end-to-end encrypted audio and video calling, and safety controls.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
