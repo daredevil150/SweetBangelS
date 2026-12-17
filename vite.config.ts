@@ -7,6 +7,9 @@ export default defineConfig(({command}) => {
   return {
     base: process.env.VITE_BASE_PATH || (command === 'build' ? './' : '/'),
     plugins: [react(), tailwindcss()],
+    build: {
+      target: 'es2020',
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

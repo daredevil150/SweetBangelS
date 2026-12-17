@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
-    "build:docs": "vite build --base=./ --outDir=docs && cp docs/index.html docs/404.html && touch docs/.nojekyll",
-    "build:gh-pages": "vite build --base=./ && cp dist/index.html dist/404.html && touch dist/.nojekyll",
+    "build": "NODE_ENV=production vite build",
+    "build:docs": "rm -rf docs && NODE_ENV=production vite build --base=./ --outDir=docs && cp docs/index.html docs/404.html && touch docs/.nojekyll",
+    "build:gh-pages": "NODE_ENV=production vite build --base=./ && cp dist/index.html dist/404.html && touch dist/.nojekyll",
     "deploy:branch": "npm run build:gh-pages && npx --yes gh-pages -d dist --dotfiles",
     "preview": "vite preview",
     "clean": "rm -rf dist docs server.js",

@@ -33,6 +33,7 @@ jobs:
 
       - name: Build static bundle
         env:
+          NODE_ENV: production
           VITE_BASE_PATH: ./
         run: npm run build
 
