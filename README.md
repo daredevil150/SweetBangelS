@@ -11,30 +11,36 @@ npm run dev
 
 The dev server starts on `http://localhost:3000`.
 
-## Production Build
+## GitHub Pages — Deploy from a Branch
+
+This repository is pre-configured for GitHub Pages **Deploy from a branch** in two ways:
+
+### Option 1: Deploy from `main` branch (`/docs` folder) — Works Immediately
+
+The pre-built static site is included in the `docs/` folder (with relative paths, `404.html`, and `.nojekyll`).
+
+1. Push this repository to GitHub on the `main` branch.
+2. Open **Settings → Pages** in your GitHub repository.
+3. Under **Build and deployment → Source**, select **Deploy from a branch**.
+4. Select Branch: **`main`** and Folder: **`/docs`**, then click **Save**.
+
+Whenever you make changes later, regenerate `docs/` with:
 
 ```bash
-npm run lint
-npm run build
+npm run build:docs
 ```
 
-Static output is written to `dist/` with relative asset paths so it works on both root domains and GitHub Pages subpaths (`https://<username>.github.io/<repo>/`).
+### Option 2: Deploy from `gh-pages` branch (`/ (root)` folder) — Auto-Updated
 
-## GitHub Branch Deployment (GitHub Pages)
+Every push to `main` runs `.github/workflows/deploy.yml`, builds the latest app, and pushes the compiled site to the `gh-pages` branch automatically.
 
-### Option 1: Automatic Deployment via GitHub Actions (Recommended)
+1. Push this repository to GitHub on the `main` branch (and allow GitHub Actions to run once so the `gh-pages` branch is created).
+2. Open **Settings → Pages** in your GitHub repository.
+3. Under **Build and deployment → Source**, select **Deploy from a branch**.
+4. Select Branch: **`gh-pages`** and Folder: **`/ (root)`**, then click **Save**.
 
-1. Push this project to your GitHub repository's `main` branch.
-2. In GitHub, open **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **GitHub Actions**.
-4. Every push to `main` (or manual run from the **Actions** tab) runs `.github/workflows/deploy.yml`, type-checks, builds `dist/`, and publishes your live site automatically.
-
-> To deploy from a different branch (e.g. `production` or `deploy`), update the `branches:` list in `.github/workflows/deploy.yml`.
-
-### Option 2: Manual `gh-pages` Branch Deployment
+To publish to `gh-pages` manually from your machine instead:
 
 ```bash
-npm run build:gh-pages
+npm run deploy:branch
 ```
-
-Publish the generated `dist/` folder to your `gh-pages` branch and select `gh-pages` as the source branch in **Settings → Pages**.
